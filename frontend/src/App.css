@@ -1,0 +1,51 @@
+.App {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.chat-box {
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 10px;
+  height: 400px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.user-msg {
+  background: #0078d4;
+  color: white;
+  padding: 8px;
+  border-radius: 5px;
+  margin: 5px;
+  text-align: right;
+}
+
+.bot-msg {
+  background: #e1e1e1;
+  padding: 8px;
+  border-radius: 5px;
+  margin: 5px;
+  text-align: left;
+}
+
+.input-box {
+  display: flex;
+  gap: 5px;
+}
+
+input {
+  flex: 1;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  background: #0078d4;
+  color: white;
+  border: none;
+  cursor: pointer;
+}

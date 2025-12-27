@@ -1,0 +1,800 @@
+/* Alisena Kindergarten Template Inspired Design */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap');
+/* Using Quicksand, Nunito, Open Sans as closest Google Fonts alternatives */
+
+:root {
+  /* Template Colors */
+  --template-green: #95b9db; /* Main template green */
+  --template-orange: #FF9800; /* Main template orange */
+  --template-red: #F44336;   /* Main template red */
+  --template-blue: #2196F3;  /* Main template blue */
+  --template-yellow: #FFEB3B; /* Main template yellow */
+
+  /* Neutrals */
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --medium-gray: #B0BEC5; /* Blue Grey */
+  --dark-gray: #424242;   /* Grey 800 */
+  --text-dark: #37474F;   /* Blue Grey 800 */
+  --text-light: #FFFFFF;
+
+  /* Shadows - Soft and playful */
+  --shadow-sm: 0 2px 5px rgba(0,0,0,0.1);
+  --shadow-md: 0 5px 15px rgba(0,0,0,0.15);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
+
+  /* Border Radius - Softly rounded */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px; /* For cards */
+  --radius-xl: 30px; /* For hero elements */
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif; /* Primary template font */
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: var(--light-gray); /* Light grey background */
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Top - Green Bar */
+.header-top {
+  background: var(--template-green); /* Green bar */
+  color: var(--white);
+  padding: 0.8rem 0; /* Slightly taller */
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-top-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+.contact-info {
+  display: flex;
+  gap: 2.5rem; /* More space */
+  font-family: 'Nunito', sans-serif; /* Clean font */
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-item svg {
+  color: var(--template-yellow); /* Yellow icons */
+  font-size: 1.2rem;
+}
+
+.social-icons a {
+  color: var(--white);
+  font-size: 1.1rem;
+  margin-left: 1rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: var(--template-yellow);
+}
+
+/* Main Navigation - White Bar */
+.nav {
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--light-gray); /* Subtle separator */
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo-image {
+  width: 50px; /* Standard logo size */
+  height: 50px;
+  border-radius: var(--radius-md); /* Square with rounded corners */
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-title {
+  font-family: 'Nunito', sans-serif; /* Clean, bold font */
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--template-green); /* Green logo text */
+  letter-spacing: -0.5px;
+}
+
+.nav-subtitle {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.8rem;
+  color: var(--medium-gray);
+  margin-top: -5px; /* Adjust spacing */
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 0; /* Items are spaced by padding */
+}
+
+.nav-item {
+  font-family: 'Nunito', sans-serif;
+  padding: 1rem 1.2rem; /* Standard padding */
+  color: var(--text-dark);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--template-orange); /* Orange underline */
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+.nav-item.active {
+  color: var(--template-green); /* Active green text */
+  font-weight: 700;
+}
+
+.nav-item.active::after {
+  width: 100%;
+  background: var(--template-green); /* Green underline for active */
+}
+
+/* Hero Section - Main Image Background */
+.hero-section {
+  height: 100vh; /* Full screen height */
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(C:\Users\HP\Desktop\Autismhelper\frontend\public\images\yz.jpeg); /* Corrected path */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  overflow: hidden;
+}
+
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  z-index: 2;
+  text-align: left; /* Align left as per template */
+}
+
+.hero-badge {
+  background: var(--template-orange); /* Orange badge */
+  color: var(--white);
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-xl); /* Very rounded */
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  animation: fadeInDown 0.8s ease-out; /* Simple fade in */
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 3.5rem; /* Large but not too big */
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  animation: fadeInLeft 0.8s ease-out 0.2s both;
+  color: var(--white);
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hero-subtitle {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+  animation: fadeInLeft 0.8s ease-out 0.4s both;
+  color: var(--white);
+}
+
+.hero-description {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 600px; /* Constrain width */
+  animation: fadeInLeft 0.8s ease-out 0.6s both;
+  color: rgba(255,255,255,0.9);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  animation: fadeInLeft 0.8s ease-out 0.8s both;
+}
+
+.button-style { /* Reusable button style */
+  padding: 0.9rem 2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cta-primary {
+  background: var(--template-green); /* Green primary button */
+  color: var(--white);
+}
+
+.cta-primary:hover {
+  background: #5CB85C; /* Darker green */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-secondary {
+  background: var(--template-orange); /* Orange secondary button */
+  color: var(--white);
+}
+
+.cta-secondary:hover {
+  background: #F0A020; /* Darker orange */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 4rem 0; /* Padding for sections */
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Section General Styling */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--template-green); /* Green underline */
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  font-family: 'Quicksand', sans-serif;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--medium-gray);
+  margin-bottom: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Feature Cards - Clean & Modern */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  border: 1px solid var(--light-gray); /* Subtle border */
+  cursor: pointer; /* Indicate clickability */
+}
+
+/* NO TILT/ROTATE ON CARDS */
+.feature-card:hover {
+  transform: translateY(-8px); /* Lift up */
+  box-shadow: var(--shadow-md);
+}
+
+.feature-image {
+  width: 80px; /* Feature icon image size */
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+  border: 3px solid var(--template-green); /* Green border around image */
+}
+
+.feature-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.8rem;
+}
+
+.feature-description {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--medium-gray);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.feature-btn { /* Style for buttons inside feature cards */
+  font-family: 'Nunito', sans-serif;
+  background: var(--template-orange); /* Orange button */
+  color: var(--white);
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.feature-btn:hover {
+  background: #F0A020; /* Darker orange */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Virtual Assistant Section - Image Background */
+.assistant-section {
+  padding: 6rem 0;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('C:\Users\HP\Desktop\Autismhelper\frontend\public\images\download.jpeg'); /* CORRECTED PATH to webp */
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  position: relative;
+}
+
+.assistant-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.assistant-text h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.assistant-text p {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.assistant-features {
+  list-style: none;
+  margin-bottom: 2.5rem;
+}
+
+.assistant-features li {
+  font-family: 'Quicksand', sans-serif;
+  padding: 0.6rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.1rem;
+  color: var(--white);
+}
+
+.assistant-features li::before {
+  content: '✓';
+  background: var(--template-yellow); /* Yellow checkmark */
+  color: var(--text-dark);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.assistant-image {
+  text-align: center;
+}
+
+.assistant-avatar {
+  width: 350px; /* Slightly smaller avatar */
+  height: 350px;
+  border-radius: 50%;
+  background: var(--white); /* White background for image */
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  border: 5px solid var(--template-orange); /* Orange border */
+}
+
+.assistant-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Statistics Section - Dark Background */
+.stats-section {
+  padding: 4rem 0;
+  background: var(--dark-gray); /* Dark gray background */
+  color: var(--white);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.stat-item {
+  padding: 1.5rem;
+  background: var(--template-blue); /* Blue background for stat item */
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-number {
+  font-family: 'Nunito', sans-serif;
+  font-size: 3.5rem; /* Standard size */
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  display: block;
+  color: var(--template-yellow); /* Yellow numbers */
+}
+
+.stat-label {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Testimonials Section - Image Background */
+.testimonials-section {
+  padding: 6rem 0;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('C:\Users\HP\Desktop\Autismhelper\frontend\public\images\OIP.jpeg'); /* CORRECTED PATH to webp */
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  position: relative;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.9); /* Semi-transparent white card */
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--text-dark);
+  border: 4px solid var(--template-red); /* Red border */
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-text {
+  font-family: 'Open Sans', sans-serif; /* Clean body font */
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.testimonial-author {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--template-green); /* Green author name */
+  margin-bottom: 0.3rem;
+  font-size: 1.1rem;
+}
+
+.testimonial-role {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--medium-gray);
+  font-size: 0.9rem;
+}
+
+/* Main Content Area for Feature Components */
+.main-content {
+  flex: 1;
+  padding: 3rem 0; /* Adjusted padding */
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* General Component Card */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  border: 4px solid var(--template-blue); /* Blue border */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--template-green); /* Green title */
+  margin-bottom: 2rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* General Buttons for Components */
+.button-style {
+  font-family: 'Nunito', sans-serif;
+  padding: 0.9rem 2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+}
+
+.cta-primary {
+  background: var(--template-green);
+  color: var(--white);
+}
+
+.cta-primary:hover {
+  background: #5CB85C;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-secondary {
+  background: var(--template-orange);
+  color: var(--white);
+}
+
+.cta-secondary:hover {
+  background: #F0A020;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Feature Button (for quick phrases etc.) */
+.feature-btn {
+  font-family: 'Nunito', sans-serif;
+  background: var(--white);
+  border: 2px solid var(--template-orange); /* Orange border */
+  color: var(--text-dark);
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.feature-btn:hover {
+  background: var(--template-orange);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Input Fields */
+.input {
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  width: 100%;
+  margin: 0.8rem 0;
+  background: var(--white);
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--template-green);
+  box-shadow: 0 0 0 3px rgba(103, 199, 66, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-top-content, .nav-container, .hero-content, .section-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 0 1rem;
+  }
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .hero-content {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .button-style {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .features-grid, .stats-grid, .assistant-content, .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .assistant-avatar {
+    width: 200px;
+    height: 200px;
+  }
+  .testimonial-text {
+    font-size: 1.1rem;
+  }
+  .feature-card, .info-card, .stat-item, .testimonial-card, .card {
+    transform: none !important; /* Remove tilts on small screens */
+  }
+}
+
+/* Component Transitions */
+.component-wrapper {
+  animation: fadeInScale 0.6s ease-out;
+}
+
+@keyframes fadeInScale {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
