@@ -13,7 +13,7 @@ app.post("/api/chat", async (req, res) => {
     const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer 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`,
+        "Authorization": `Bearer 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`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({

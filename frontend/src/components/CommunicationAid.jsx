@@ -88,39 +88,100 @@ export default function CommunicationAid() {
     else setFeedback("");
 
     // suggestions & popup for certain emotions
-    if (["sad", "angry", "scared"].includes(emotionText)) {
-      const suggestions = getSuggestions(emotionText);
-      setPopupSuggestions(suggestions);
-      setShowPopup(true);
+   const suggestions = getSuggestions(emotionText);
+if (suggestions.length > 0) {
+  setPopupSuggestions(suggestions);
+  setShowPopup(true);
+}
 
-      // speak suggestions one by one softly
-      let i = 0;
-      const t = setInterval(() => {
-        if (i < suggestions.length) {
-          speak(suggestions[i], 0.9);
-          i++;
-        } else {
-          clearInterval(t);
-        }
-      }, 3600);
-    }
 
     // trigger calm mode for high-intensity emotions
     if (emotionText === "angry" || emotionText === "scared") setCalmMode(true);
   };
 
-  const getSuggestions = (m) => {
-    switch (m) {
-      case "sad":
-        return ["Take a deep breath", "Listen to a favorite song", "Draw or color something", "Call or message a trusted person", "Go outside for a short walk"];
-      case "angry":
-        return ["Take slow deep breaths", "Squeeze a soft object", "Count slowly to ten", "Drink some water", "Step away for a minute"];
-      case "scared":
-        return ["You are safe now", "Turn on a light", "Hug something soft", "Listen to calm music", "Call someone you trust"];
-      default:
-        return [];
-    }
-  };
+ const getSuggestions = (m) => {
+  switch (m) {
+    case "happy":
+      return [
+        "Smile and enjoy this moment",
+        "Share your happiness with someone",
+        "Do something creative",
+      ];
+
+    case "sad":
+      return [
+        "Take a deep breath",
+        "Listen to a favorite song",
+        "Talk to someone you trust",
+      ];
+
+    case "angry":
+      return [
+        "Take slow deep breaths",
+        "Count slowly to ten",
+        "Drink some water",
+      ];
+
+    case "scared":
+      return [
+        "You are safe now",
+        "Turn on a light",
+        "Call someone you trust",
+      ];
+
+    case "tired":
+      return [
+        "Close your eyes for a minute",
+        "Drink water",
+        "Stretch gently",
+      ];
+
+    case "confused":
+      return [
+        "Pause and breathe slowly",
+        "Write your thoughts down",
+        "Ask someone for help",
+      ];
+
+    case "excited":
+      return [
+        "Take a deep breath",
+        "Share your excitement",
+        "Enjoy the moment",
+      ];
+
+    case "calm":
+      return [
+        "Maintain slow breathing",
+        "Stay present",
+        "Enjoy the calm feeling",
+      ];
+
+    case "bored":
+      return [
+        "Change your activity",
+        "Listen to music",
+        "Try something new",
+      ];
+
+    case "relaxed":
+      return [
+        "Continue relaxing",
+        "Stretch gently",
+        "Stay in the moment",
+      ];
+
+    case "frustrated":
+      return [
+        "Pause and breathe deeply",
+        "Take a short break",
+        "Break the task into steps",
+      ];
+
+    default:
+      return [];
+  }
+};
 
   // Calm breathing cycle
   useEffect(() => {

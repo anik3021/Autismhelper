@@ -31,7 +31,7 @@ const VirtualAssistant = () => {
           id: uuidv4(),
           type: "ai",
           message:
-            "👋 Hello! I'm Nova, your AI assistant — here to help you with tasks, questions, or friendly guidance. What can I help you with today?",
+            "👋 Hello! I'm ARIA, your AI assistant — here to help you with tasks, questions, or friendly guidance. What can I help you with today?",
           timestamp: new Date(),
           emotion: "friendly",
         },
@@ -123,7 +123,7 @@ const VirtualAssistant = () => {
           <div className={`avatar ${isTyping ? "glow" : ""}`}>
             <div className="avatar-icon">✨</div>
           </div>
-          <h2>Nova AI</h2>
+          <h2>ARIA AI</h2>
         </div>
 
         <div className="sidebar-actions">
@@ -131,9 +131,7 @@ const VirtualAssistant = () => {
             {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
           </button>
           <button onClick={clearChat}>🗑️ Clear Chat</button>
-          <button onClick={() => setSoundOn((s) => !s)}>
-            {soundOn ? "🔊 Sound On" : "🔇 Sound Off"}
-          </button>
+         
         </div>
 
         <footer className="sidebar-footer">
@@ -144,7 +142,7 @@ const VirtualAssistant = () => {
       {/* Chat Area */}
       <div className="nova-main">
         <header className="chat-header">
-          <h3>Nova Assistant</h3>
+          <h3>ARIA Assistant</h3>
           <span>
             {messages.filter((m) => m.type === "user").length} Messages Exchanged
           </span>
@@ -164,7 +162,7 @@ const VirtualAssistant = () => {
                 <span></span>
                 <span></span>
               </div>
-              <p>Nova is thinking...</p>
+              <p>ARIA is thinking...</p>
             </div>
           )}
           <div ref={messagesEndRef} />

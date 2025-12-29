@@ -222,12 +222,7 @@ const Nav = ({ activeComponent, setActiveComponent }) => {
 
             {/* Dark Mode Toggle */}
             <li>
-              <button
-                style={styles.toggle}
-                onClick={() => setDarkMode((v) => !v)}
-              >
-                {darkMode ? "☀️ Light" : "🌙 Dark"}
-              </button>
+             
             </li>
 
             {/* ✅ Dynamic User Area */}
